@@ -98,17 +98,17 @@ export default function Simulation() {
         </div>
 
         {/* Scenario Card */}
-        <Card className="border-2 border-success/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-gradient-to-br from-card via-card to-success/5 overflow-hidden">
-          {/* Decorative top bar */}
-          <div className="h-1 bg-gradient-to-r from-success via-primary to-success"></div>
+        <Card className="border-2 border-success/20 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 bg-gradient-to-br from-card via-card to-success/5 overflow-hidden">
+          {/* Decorative top bar with animation */}
+          <div className="h-1.5 bg-gradient-to-r from-success via-primary to-success animate-pulse"></div>
           
-          <CardHeader className="pb-2 bg-success/5">
+          <CardHeader className="pb-3 bg-gradient-to-r from-success/10 to-transparent">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-success/20 rounded-xl text-success shrink-0">
+              <div className="p-3.5 bg-gradient-to-br from-success/30 to-success/10 rounded-xl text-success shrink-0 shadow-md group-hover:scale-110 transition-transform">
                 <Briefcase className="w-6 h-6" />
               </div>
               <div className="flex-1">
-                <CardTitle className="text-2xl text-foreground">{currentScenario.title}</CardTitle>
+                <CardTitle className="text-2xl text-foreground font-bold">{currentScenario.title}</CardTitle>
                 <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
                   {currentScenario.description}
                 </p>
@@ -132,15 +132,15 @@ export default function Simulation() {
                 if (showFeedback) {
                   if (isSelected) {
                     borderClass = isCorrect 
-                      ? "border-success/50 bg-success/10 shadow-lg" 
-                      : "border-destructive/50 bg-destructive/10 shadow-lg";
+                      ? "border-success/60 bg-success/15 shadow-lg scale-100" 
+                      : "border-destructive/60 bg-destructive/15 shadow-lg scale-95 opacity-80";
                   } else {
-                    borderClass = "border-muted/30 opacity-40 bg-muted/20";
+                    borderClass = "border-muted/30 opacity-30 bg-muted/10 scale-95";
                   }
                 } else if (isSelected) {
-                  borderClass = "border-primary bg-primary/10 shadow-md";
+                  borderClass = "border-success/60 bg-success/20 shadow-lg scale-100 -translate-y-1";
                 } else {
-                  borderClass = "border-muted/30 hover:border-success/50 hover:bg-success/5 hover:shadow-md";
+                  borderClass = "border-muted/40 hover:border-success/60 hover:bg-success/10 hover:shadow-md hover:scale-105 hover:-translate-y-1";
                 }
 
                 return (
@@ -151,7 +151,7 @@ export default function Simulation() {
                     className={containerClass + borderClass}
                   >
                     <div className="flex items-start justify-between gap-3 h-full">
-                      <p className="font-medium text-left leading-snug text-foreground text-sm md:text-base">
+                      <p className={`font-medium text-left leading-snug text-foreground text-sm md:text-base ${showFeedback && isSelected ? 'font-semibold' : ''} transition-all`}>
                         {choice.text}
                       </p>
                       {showFeedback && isSelected && (

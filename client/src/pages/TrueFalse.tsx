@@ -91,16 +91,16 @@ export default function TrueFalse() {
         </div>
 
         {/* Statement Card */}
-        <Card className="border-2 border-primary/20 shadow-lg bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
-          <div className="h-1 bg-gradient-to-r from-primary to-success"></div>
+        <Card className="border-2 border-primary/20 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
+          <div className="h-1.5 bg-gradient-to-r from-primary to-success animate-pulse"></div>
           
-          <CardContent className="pt-8 pb-6 space-y-6">
+          <CardContent className="pt-8 pb-6 space-y-6 bg-gradient-to-r from-primary/5 to-transparent">
             <div className="flex gap-3 items-start">
-              <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary shrink-0">
-                <span className="font-bold">{currentIndex + 1}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-primary/30 to-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0 font-bold text-lg shadow-md">
+                {currentIndex + 1}
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-muted-foreground mb-2">Pernyataan:</p>
+                <p className="text-xs uppercase font-bold text-primary tracking-widest mb-2">Pernyataan</p>
                 <p className="text-2xl font-bold text-foreground leading-relaxed">
                   {currentQuestion.statement}
                 </p>
@@ -112,46 +112,46 @@ export default function TrueFalse() {
               <button
                 onClick={() => handleAnswer(true)}
                 disabled={showFeedback}
-                className={`p-6 rounded-2xl font-bold text-lg transition-all duration-300 border-2 ${
+                className={`p-6 rounded-2xl font-bold text-lg transition-all duration-300 border-2 group ${
                   selectedAnswer === true
                     ? isCorrect
-                      ? "border-success/50 bg-success/20 text-foreground shadow-lg"
-                      : "border-destructive/50 bg-destructive/20 text-foreground shadow-lg"
-                    : "border-muted/30 hover:border-primary/50 hover:bg-primary/10 text-foreground"
+                      ? "border-success/60 bg-success/20 text-foreground shadow-lg scale-100"
+                      : "border-destructive/60 bg-destructive/20 text-foreground shadow-lg scale-95 opacity-80"
+                    : "border-muted/40 hover:border-primary/60 hover:bg-primary/15 text-foreground hover:shadow-md hover:scale-105 hover:-translate-y-1"
                 } disabled:cursor-not-allowed`}
               >
                 <div className="flex items-center justify-center gap-2">
                   {selectedAnswer === true && showFeedback && (
                     isCorrect ? (
-                      <CheckCircle className="w-6 h-6 text-success" />
+                      <CheckCircle className="w-6 h-6 text-success animate-in zoom-in" />
                     ) : (
-                      <XCircle className="w-6 h-6 text-destructive" />
+                      <XCircle className="w-6 h-6 text-destructive animate-in zoom-in" />
                     )
                   )}
-                  BENAR
+                  <span className="group-hover:scale-110 transition-transform inline-block">BENAR</span>
                 </div>
               </button>
 
               <button
                 onClick={() => handleAnswer(false)}
                 disabled={showFeedback}
-                className={`p-6 rounded-2xl font-bold text-lg transition-all duration-300 border-2 ${
+                className={`p-6 rounded-2xl font-bold text-lg transition-all duration-300 border-2 group ${
                   selectedAnswer === false
                     ? isCorrect
-                      ? "border-success/50 bg-success/20 text-foreground shadow-lg"
-                      : "border-destructive/50 bg-destructive/20 text-foreground shadow-lg"
-                    : "border-muted/30 hover:border-primary/50 hover:bg-primary/10 text-foreground"
+                      ? "border-success/60 bg-success/20 text-foreground shadow-lg scale-100"
+                      : "border-destructive/60 bg-destructive/20 text-foreground shadow-lg scale-95 opacity-80"
+                    : "border-muted/40 hover:border-primary/60 hover:bg-primary/15 text-foreground hover:shadow-md hover:scale-105 hover:-translate-y-1"
                 } disabled:cursor-not-allowed`}
               >
                 <div className="flex items-center justify-center gap-2">
                   {selectedAnswer === false && showFeedback && (
                     isCorrect ? (
-                      <CheckCircle className="w-6 h-6 text-success" />
+                      <CheckCircle className="w-6 h-6 text-success animate-in zoom-in" />
                     ) : (
-                      <XCircle className="w-6 h-6 text-destructive" />
+                      <XCircle className="w-6 h-6 text-destructive animate-in zoom-in" />
                     )
                   )}
-                  SALAH
+                  <span className="group-hover:scale-110 transition-transform inline-block">SALAH</span>
                 </div>
               </button>
             </div>

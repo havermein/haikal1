@@ -102,26 +102,32 @@ export default function Flashcard() {
             onClick={handleFlip}
             className="w-full max-w-lg perspective cursor-pointer"
           >
-            <Card className={`border-2 border-primary/30 shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden h-96 flex items-center justify-center bg-gradient-to-br from-card via-card to-primary/5 hover:border-primary/60 ${isFlipped ? 'ring-2 ring-success/50' : ''}`}>
-              <CardContent className="p-0 w-full h-full flex items-center justify-center">
-                <div className="text-center space-y-4 px-8 animate-in fade-in">
+            <Card className={`border-2 shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden h-96 flex items-center justify-center bg-gradient-to-br from-card via-card to-primary/5 hover:-translate-y-2 group ${isFlipped ? 'border-success/60 ring-2 ring-success/50' : 'border-primary/40 hover:border-primary/70'}`}>
+              <div className="absolute -inset-1 bg-gradient-to-br from-primary/20 to-success/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-30 transition-opacity"></div>
+              
+              <CardContent className="p-0 w-full h-full flex items-center justify-center relative z-10">
+                <div className="text-center space-y-5 px-8 animate-in fade-in">
                   {!isFlipped ? (
-                    <div className="space-y-3">
-                      <BookOpen className="w-12 h-12 text-primary mx-auto" />
-                      <p className="text-sm text-muted-foreground font-medium">Pertanyaan:</p>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-primary/20 rounded-full w-fit mx-auto group-hover:scale-110 transition-transform">
+                        <BookOpen className="w-8 h-8 text-primary" />
+                      </div>
+                      <p className="text-xs uppercase font-bold text-primary tracking-widest">Pertanyaan</p>
                       <p className="text-3xl font-bold text-foreground leading-snug">
                         {currentCard.front}
                       </p>
-                      <p className="text-xs text-muted-foreground animate-pulse">Klik kartu untuk melihat jawaban →</p>
+                      <p className="text-xs text-muted-foreground animate-pulse font-medium">Klik untuk melihat jawaban →</p>
                     </div>
                   ) : (
-                    <div className="space-y-3">
-                      <RotateCw className="w-12 h-12 text-success mx-auto" />
-                      <p className="text-sm text-muted-foreground font-medium">Jawaban:</p>
-                      <p className="text-xl font-semibold text-foreground leading-relaxed">
+                    <div className="space-y-4">
+                      <div className="p-3 bg-success/20 rounded-full w-fit mx-auto group-hover:scale-110 transition-transform">
+                        <RotateCw className="w-8 h-8 text-success animate-spin" style={{animationDuration: '3s'}} />
+                      </div>
+                      <p className="text-xs uppercase font-bold text-success tracking-widest">Jawaban</p>
+                      <p className="text-2xl font-bold text-foreground leading-relaxed">
                         {currentCard.back}
                       </p>
-                      <p className="text-xs text-muted-foreground animate-pulse">Klik untuk melihat pertanyaan lagi ←</p>
+                      <p className="text-xs text-muted-foreground animate-pulse font-medium">Klik untuk melihat pertanyaan lagi ←</p>
                     </div>
                   )}
                 </div>

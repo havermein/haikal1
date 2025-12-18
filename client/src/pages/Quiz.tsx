@@ -93,45 +93,46 @@ export default function Quiz() {
         </div>
 
         {/* Question Card */}
-        <Card className="border-2 border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
-          {/* Decorative top bar */}
-          <div className="h-1 bg-gradient-to-r from-primary via-success to-primary"></div>
+        <Card className="border-2 border-primary/20 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
+          {/* Decorative top bar with animation */}
+          <div className="h-1.5 bg-gradient-to-r from-primary via-success to-primary animate-pulse"></div>
           
-          <CardHeader className="pb-3">
+          <CardHeader className="pb-4 bg-gradient-to-r from-primary/5 to-transparent">
             <div className="flex gap-3 items-start">
-              <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary shrink-0">
-                <span className="font-bold">{currentQuestionIndex + 1}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-primary/30 to-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0 font-bold text-lg shadow-md group-hover:scale-110 transition-transform">
+                {currentQuestionIndex + 1}
               </div>
-              <CardTitle className="text-xl leading-relaxed text-foreground">
+              <CardTitle className="text-2xl leading-relaxed text-foreground font-bold">
                 {currentQuestion.question}
               </CardTitle>
             </div>
           </CardHeader>
 
-          <CardContent className="space-y-3">
-            <div className="grid gap-3">
+          <CardContent className="space-y-4 pt-6">
+            <div className="grid gap-3.5">
               {currentQuestion.options.map((option, index) => {
                 const isSelected = selectedOption === index;
                 const isCorrectAnswer = index === currentQuestion.answer;
                 const isWrongSelected = isSelected && !isCorrectAnswer;
 
-                let containerClass = "rounded-lg transition-all duration-300 border-2 ";
+                let containerClass = "rounded-xl transition-all duration-300 border-2 group cursor-pointer ";
                 let textColor = "text-foreground";
 
                 if (showFeedback) {
                   if (isCorrectAnswer) {
-                    containerClass += "border-success/50 bg-success/10 shadow-md";
-                    textColor = "text-foreground";
+                    containerClass += "border-success/60 bg-success/15 shadow-lg hover:shadow-xl scale-100";
+                    textColor = "text-foreground font-semibold";
                   } else if (isWrongSelected) {
-                    containerClass += "border-destructive/50 bg-destructive/10 shadow-md";
+                    containerClass += "border-destructive/60 bg-destructive/15 shadow-lg scale-95 opacity-80";
                     textColor = "text-foreground";
                   } else {
-                    containerClass += "border-muted/30 opacity-40 bg-muted/20";
+                    containerClass += "border-muted/30 opacity-30 bg-muted/10 scale-95";
                   }
                 } else if (isSelected) {
-                  containerClass += "border-primary bg-primary/10 shadow-md";
+                  containerClass += "border-primary/60 bg-primary/20 shadow-lg scale-100 -translate-y-1";
+                  textColor = "text-foreground font-semibold";
                 } else {
-                  containerClass += "border-muted/30 hover:border-primary/50 hover:bg-muted/30 cursor-pointer";
+                  containerClass += "border-muted/40 hover:border-primary/60 hover:bg-primary/10 hover:shadow-md hover:scale-105 hover:-translate-y-1";
                 }
 
                 return (
@@ -139,12 +140,12 @@ export default function Quiz() {
                     key={index}
                     onClick={() => handleOptionSelect(index)}
                     disabled={showFeedback}
-                    className={`${containerClass} p-4 text-left disabled:cursor-not-allowed group`}
+                    className={`${containerClass} p-4 text-left disabled:cursor-not-allowed`}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="mt-1 text-lg font-bold opacity-60">{String.fromCharCode(65 + index)}.</div>
+                      <div className="mt-1 text-lg font-bold opacity-70 group-hover:opacity-100 transition-opacity">{String.fromCharCode(65 + index)}.</div>
                       <div className="flex-1">
-                        <p className={`${textColor} font-medium leading-relaxed`}>{option}</p>
+                        <p className={`${textColor} leading-relaxed transition-all`}>{option}</p>
                       </div>
                       {showFeedback && isCorrectAnswer && (
                         <CheckCircle className="w-6 h-6 text-success shrink-0 mt-1 animate-in zoom-in" />
