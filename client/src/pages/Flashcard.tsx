@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProgressBar } from "@/components/game/ProgressBar";
 import { usePlayerName } from "@/hooks/usePlayerName";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle, RotateCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle, RotateCw, Shuffle } from "lucide-react";
+import { shuffleArray } from "@/lib/shuffle";
 import flashcardData from "@/data/flashcards.json";
 
 export default function Flashcard() {
@@ -17,7 +18,7 @@ export default function Flashcard() {
   const [completedCards, setCompletedCards] = useState<Set<number>>(new Set());
   const [isFinished, setIsFinished] = useState(false);
 
-  const cards = flashcardData.cards;
+  const [cards] = useState(() => shuffleArray(flashcardData.cards));
   const currentCard = cards[currentIndex];
   const totalCards = cards.length;
 

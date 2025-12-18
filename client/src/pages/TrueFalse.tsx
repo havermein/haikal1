@@ -6,7 +6,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ProgressBar } from "@/components/game/ProgressBar";
 import { useScore } from "@/hooks/useScore";
 import { usePlayerName } from "@/hooks/usePlayerName";
-import { CheckCircle, XCircle, ArrowRight, Lightbulb } from "lucide-react";
+import { CheckCircle, XCircle, ArrowRight, Lightbulb, Shuffle } from "lucide-react";
+import { shuffleArray } from "@/lib/shuffle";
 import trueFalseData from "@/data/truefalse.json";
 
 export default function TrueFalse() {
@@ -19,7 +20,7 @@ export default function TrueFalse() {
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
 
-  const questions = trueFalseData.questions;
+  const [questions] = useState(() => shuffleArray(trueFalseData.questions));
   const currentQuestion = questions[currentIndex];
   const totalQuestions = questions.length;
   const scorePerQuestion = 100 / totalQuestions;

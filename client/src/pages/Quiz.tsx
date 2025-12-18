@@ -6,7 +6,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { ProgressBar } from "@/components/game/ProgressBar";
 import { useScore } from "@/hooks/useScore";
 import { usePlayerName } from "@/hooks/usePlayerName";
-import { CheckCircle, XCircle, ArrowRight, AlertCircle, Lightbulb } from "lucide-react";
+import { CheckCircle, XCircle, ArrowRight, AlertCircle, Lightbulb, Shuffle } from "lucide-react";
+import { shuffleArray } from "@/lib/shuffle";
 import quizData from "@/data/quiz.json";
 
 export default function Quiz() {
@@ -20,7 +21,7 @@ export default function Quiz() {
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
 
-  const questions = quizData.questions;
+  const [questions] = useState(() => shuffleArray(quizData.questions));
   const currentQuestion = questions[currentQuestionIndex];
   const totalQuestions = questions.length;
   const scorePerQuestion = 100 / totalQuestions;

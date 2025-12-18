@@ -6,7 +6,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { ProgressBar } from "@/components/game/ProgressBar";
 import { useScore } from "@/hooks/useScore";
 import { usePlayerName } from "@/hooks/usePlayerName";
-import { ArrowRight, MessageSquare, Briefcase, Lightbulb, CheckCircle } from "lucide-react";
+import { ArrowRight, MessageSquare, Briefcase, Lightbulb, CheckCircle, Shuffle } from "lucide-react";
+import { shuffleArray } from "@/lib/shuffle";
 import simulationData from "@/data/simulation.json";
 
 export default function Simulation() {
@@ -20,7 +21,7 @@ export default function Simulation() {
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
 
-  const scenarios = simulationData.scenarios;
+  const [scenarios] = useState(() => shuffleArray(simulationData.scenarios));
   const currentScenario = scenarios[currentIndex];
   const totalScenarios = scenarios.length;
 
