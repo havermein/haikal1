@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/game/ProgressBar";
 import { useScore } from "@/hooks/useScore";
-import { CheckCircle, XCircle, ArrowRight, AlertCircle } from "lucide-react";
+import { usePlayerName } from "@/hooks/usePlayerName";
+import { CheckCircle, XCircle, ArrowRight, AlertCircle, Lightbulb } from "lucide-react";
 import quizData from "@/data/quiz.json";
 
 export default function Quiz() {
   const [, setLocation] = useLocation();
   const { updateQuizScore } = useScore();
+  const { name } = usePlayerName();
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -45,17 +47,6 @@ export default function Quiz() {
 
   const finishGame = () => {
     setIsFinished(true);
-    const finalScore = Math.round(score + (selectedOption === currentQuestion.answer ? scorePerQuestion : 0)); 
-    // Wait, the score update above happens on click, but if we are on the last question, 
-    // the state update might be batched. 
-    // Actually, I updated score immediately in handleOptionSelect.
-    // So 'score' variable here might be one step behind if accessed immediately? 
-    // No, handleNext is called by user interaction AFTER handleOptionSelect. So state is stable.
-    
-    // Correction: React state updates are async. But handleNext is a separate event.
-    // However, for the very last question, we just finished it.
-    
-    // Let's rely on the state 'score' which is updated when user clicks an option.
     updateQuizScore(Math.round(score));
     setTimeout(() => {
       setLocation("/result");
@@ -65,83 +56,127 @@ export default function Quiz() {
   if (isFinished) {
     return (
       <Layout>
-        <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4 animate-in fade-in zoom-in">
-          <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center text-primary animate-bounce">
-            <CheckCircle className="w-10 h-10" />
+        <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6 animate-in fade-in zoom-in">
+          <div className="w-24 h-24 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center text-white animate-bounce shadow-lg shadow-primary/40">
+            <CheckCircle className="w-12 h-12" />
           </div>
-          <h2 className="text-3xl font-bold">Kuis Selesai!</h2>
-          <p className="text-muted-foreground">Menyimpan skor kamu...</p>
+          <div className="space-y-2">
+            <h2 className="text-4xl font-heading font-bold">Kuis Selesai!</h2>
+            <p className="text-lg text-muted-foreground">Terima kasih {name}, data kamu sedang disimpan...</p>
+          </div>
         </div>
       </Layout>
     );
   }
 
+  const isAnswerCorrect = selectedOption === currentQuestion.answer;
+  const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <div className="space-y-2">
+      <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        {/* Header Section */}
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-primary">{quizData.title}</h1>
-            <span className="text-sm font-medium text-muted-foreground">
-              Soal {currentQuestionIndex + 1} dari {totalQuestions}
-            </span>
+            <div>
+              <h1 className="text-3xl font-heading font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                {quizData.title}
+              </h1>
+              <p className="text-sm text-muted-foreground mt-1">Soal {currentQuestionIndex + 1} dari {totalQuestions}</p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-black text-primary">{Math.round(score)}</div>
+              <div className="text-xs text-muted-foreground">Poin</div>
+            </div>
           </div>
-          <ProgressBar current={currentQuestionIndex + 1} total={totalQuestions} />
+          <ProgressBar current={currentQuestionIndex + 1} total={totalQuestions} colorClass="bg-primary" />
         </div>
 
-        <Card className="border-2 shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-xl leading-relaxed">
-              {currentQuestion.question}
-            </CardTitle>
+        {/* Question Card */}
+        <Card className="border-2 border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
+          {/* Decorative top bar */}
+          <div className="h-1 bg-gradient-to-r from-primary via-success to-primary"></div>
+          
+          <CardHeader className="pb-3">
+            <div className="flex gap-3 items-start">
+              <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary shrink-0">
+                <span className="font-bold">{currentQuestionIndex + 1}</span>
+              </div>
+              <CardTitle className="text-xl leading-relaxed text-foreground">
+                {currentQuestion.question}
+              </CardTitle>
+            </div>
           </CardHeader>
-          <CardContent className="space-y-4">
+
+          <CardContent className="space-y-3">
             <div className="grid gap-3">
               {currentQuestion.options.map((option, index) => {
-                let buttonStyle = "justify-start text-left h-auto py-4 px-6 text-base whitespace-normal hover:bg-secondary/80";
-                
+                const isSelected = selectedOption === index;
+                const isCorrectAnswer = index === currentQuestion.answer;
+                const isWrongSelected = isSelected && !isCorrectAnswer;
+
+                let containerClass = "rounded-lg transition-all duration-300 border-2 ";
+                let textColor = "text-foreground";
+
                 if (showFeedback) {
-                  if (index === currentQuestion.answer) {
-                    buttonStyle = "justify-start text-left h-auto py-4 px-6 text-base whitespace-normal bg-success/20 text-success-foreground border-success hover:bg-success/30";
-                  } else if (index === selectedOption) {
-                    buttonStyle = "justify-start text-left h-auto py-4 px-6 text-base whitespace-normal bg-destructive/20 text-destructive-foreground border-destructive hover:bg-destructive/30";
+                  if (isCorrectAnswer) {
+                    containerClass += "border-success/50 bg-success/10 shadow-md";
+                    textColor = "text-foreground";
+                  } else if (isWrongSelected) {
+                    containerClass += "border-destructive/50 bg-destructive/10 shadow-md";
+                    textColor = "text-foreground";
                   } else {
-                     buttonStyle += " opacity-50";
+                    containerClass += "border-muted/30 opacity-40 bg-muted/20";
                   }
-                } else if (selectedOption === index) {
-                   buttonStyle = "justify-start text-left h-auto py-4 px-6 text-base whitespace-normal border-primary bg-primary/10 text-primary";
+                } else if (isSelected) {
+                  containerClass += "border-primary bg-primary/10 shadow-md";
+                } else {
+                  containerClass += "border-muted/30 hover:border-primary/50 hover:bg-muted/30 cursor-pointer";
                 }
 
                 return (
-                  <Button
+                  <button
                     key={index}
-                    variant="outline"
-                    className={buttonStyle}
                     onClick={() => handleOptionSelect(index)}
                     disabled={showFeedback}
+                    className={`${containerClass} p-4 text-left disabled:cursor-not-allowed group`}
                   >
-                    <span className="mr-3 font-bold opacity-70">{String.fromCharCode(65 + index)}.</span>
-                    {option}
-                    {showFeedback && index === currentQuestion.answer && (
-                      <CheckCircle className="ml-auto w-5 h-5 text-success" />
-                    )}
-                    {showFeedback && index === selectedOption && index !== currentQuestion.answer && (
-                      <XCircle className="ml-auto w-5 h-5 text-destructive" />
-                    )}
-                  </Button>
+                    <div className="flex items-start gap-4">
+                      <div className="mt-1 text-lg font-bold opacity-60">{String.fromCharCode(65 + index)}.</div>
+                      <div className="flex-1">
+                        <p className={`${textColor} font-medium leading-relaxed`}>{option}</p>
+                      </div>
+                      {showFeedback && isCorrectAnswer && (
+                        <CheckCircle className="w-6 h-6 text-success shrink-0 mt-1 animate-in zoom-in" />
+                      )}
+                      {showFeedback && isWrongSelected && (
+                        <XCircle className="w-6 h-6 text-destructive shrink-0 mt-1 animate-in zoom-in" />
+                      )}
+                    </div>
+                  </button>
                 );
               })}
             </div>
 
             {showFeedback && (
-              <div className="mt-6 p-4 bg-muted rounded-lg border animate-in fade-in slide-in-from-top-2">
+              <div className={`mt-6 p-5 rounded-xl border-2 animate-in fade-in slide-in-from-top-4 ${
+                isAnswerCorrect 
+                  ? "bg-success/10 border-success/30" 
+                  : "bg-primary/10 border-primary/30"
+              }`}>
                 <div className="flex gap-3">
-                  <AlertCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  <div className={`${isAnswerCorrect ? 'text-success' : 'text-primary'} shrink-0 mt-0.5`}>
+                    {isAnswerCorrect ? (
+                      <CheckCircle className="w-5 h-5" />
+                    ) : (
+                      <Lightbulb className="w-5 h-5" />
+                    )}
+                  </div>
                   <div>
-                    <p className="font-semibold text-foreground mb-1">
-                      {selectedOption === currentQuestion.answer ? "Benar!" : "Jawaban yang benar:"}
+                    <p className={`font-bold mb-1 ${isAnswerCorrect ? 'text-success' : 'text-primary'}`}>
+                      {isAnswerCorrect ? "✨ Sempurna!" : "💡 Pelajaran:"}
                     </p>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-sm leading-relaxed text-foreground">
                       {currentQuestion.explanation}
                     </p>
                   </div>
@@ -149,14 +184,18 @@ export default function Quiz() {
               </div>
             )}
           </CardContent>
-          <CardFooter className="justify-end pt-2">
+
+          <CardFooter className="justify-between border-t border-border/50 pt-4">
+            <div className="text-xs text-muted-foreground">
+              {currentQuestionIndex + 1} dari {totalQuestions}
+            </div>
             <Button 
-              size="lg" 
               onClick={handleNext} 
               disabled={!showFeedback}
-              className="px-8"
+              className={`transition-all ${showFeedback ? 'shadow-lg shadow-primary/40' : ''}`}
             >
-              {currentQuestionIndex === totalQuestions - 1 ? "Selesai" : "Lanjut"} <ArrowRight className="ml-2 w-4 h-4" />
+              {currentQuestionIndex === totalQuestions - 1 ? "Lihat Hasil" : "Lanjut"} 
+              <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </CardFooter>
         </Card>
