@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usePlayerName } from "@/hooks/usePlayerName";
-import { ArrowRight, User } from "lucide-react";
+import { ArrowRight, User, Sparkles } from "lucide-react";
 
 export default function NameEntry() {
   const [, setLocation] = useLocation();
@@ -42,37 +42,38 @@ export default function NameEntry() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/10 via-background to-success/10 flex flex-col items-center justify-center px-4">
-      {/* Animated Background Elements */}
-      <div className="absolute top-10 left-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-10 w-40 h-40 bg-success/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    <div className="min-h-screen bg-gradient-to-br from-primary/20 via-background to-success/20 flex flex-col items-center justify-center px-4 overflow-hidden relative">
+      {/* Animated Background */}
+      <div className="absolute top-10 left-10 w-48 h-48 bg-primary/15 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-20 right-10 w-56 h-56 bg-success/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
 
       <div className="relative z-10 w-full max-w-md space-y-8 animate-in fade-in zoom-in duration-500">
         {/* Header */}
-        <div className="text-center space-y-3">
+        <div className="text-center space-y-4">
           <div className="flex justify-center">
-            <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center text-primary">
-              <User className="w-10 h-10" />
+            <div className="w-24 h-24 bg-gradient-to-br from-primary to-success text-white rounded-3xl flex items-center justify-center shadow-2xl shadow-primary/50 animate-bounce">
+              <User className="w-12 h-12" />
             </div>
           </div>
-          <h1 className="text-4xl font-heading font-bold text-foreground">
+          <h1 className="text-4xl font-heading font-bold bg-gradient-to-r from-primary to-success bg-clip-text text-transparent">
             Siapa Nama Kamu?
           </h1>
-          <p className="text-muted-foreground">
-            Perkenalkan dirimu sebelum memulai petualangan!
+          <p className="text-muted-foreground text-lg">
+            Perkenalkan dirimu sebelum memulai petualangan! 🎮
           </p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="name" className="text-sm font-medium text-foreground">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="space-y-3">
+            <label htmlFor="name" className="text-base font-bold text-foreground flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-primary" />
               Nama Lengkap
             </label>
             <Input
               id="name"
               type="text"
-              placeholder="Masukkan nama kamu..."
+              placeholder="Contoh: Budi Santoso"
               value={inputName}
               onChange={(e) => {
                 setInputName(e.target.value);
@@ -83,7 +84,7 @@ export default function NameEntry() {
                   handleSubmit(e as any);
                 }
               }}
-              className="h-12 text-base px-4 rounded-lg border-2"
+              className="h-14 text-base px-5 rounded-2xl border-2 border-muted/50 focus:border-primary focus:shadow-lg focus:shadow-primary/20 transition-all placeholder:text-muted-foreground/50 font-medium"
               disabled={isLoading}
               autoFocus
               data-testid="input-player-name"
@@ -91,25 +92,35 @@ export default function NameEntry() {
           </div>
 
           {error && (
-            <div className="p-3 bg-destructive/10 border border-destructive/30 rounded-lg text-sm text-destructive animate-in fade-in shake">
-              {error}
+            <div className="p-4 bg-destructive/10 border-2 border-destructive/30 rounded-xl text-base text-destructive font-semibold animate-in fade-in shake">
+              ⚠️ {error}
             </div>
           )}
 
           <Button
             type="submit"
             size="lg"
-            className="w-full h-12 text-lg rounded-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all group disabled:opacity-50"
+            className="w-full h-14 text-lg rounded-2xl shadow-xl shadow-primary/40 hover:shadow-primary/60 hover:-translate-y-2 transition-all font-bold bg-gradient-to-r from-primary to-primary/90 text-white group disabled:opacity-50"
             disabled={isLoading}
             data-testid="button-start-game"
           >
-            {isLoading ? "Memproses..." : "Lanjutkan"}
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            {isLoading ? (
+              <>
+                <span className="inline-block animate-spin mr-2">⏳</span>
+                Memproses...
+              </>
+            ) : (
+              <>
+                <span className="mr-2">🚀</span>
+                Lanjutkan ke Game
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </>
+            )}
           </Button>
         </form>
 
         {/* Footer */}
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-center text-sm text-muted-foreground/70 font-medium">
           Nama kamu akan disimpan untuk sesi ini ✨
         </p>
       </div>
