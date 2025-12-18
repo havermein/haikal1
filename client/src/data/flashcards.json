@@ -1,0 +1,45 @@
+{
+  "title": "Flashcard Pembelajaran",
+  "cards": [
+    {
+      "id": 1,
+      "front": "CV (Curriculum Vitae)",
+      "back": "Dokumen yang berisi ringkasan identitas, pendidikan, pengalaman, dan keahlian seseorang."
+    },
+    {
+      "id": 2,
+      "front": "Hard Skill",
+      "back": "Kemampuan teknis yang dapat diukur dan dibuktikan, seperti coding, desain, atau bahasa asing."
+    },
+    {
+      "id": 3,
+      "front": "Soft Skill",
+      "back": "Kemampuan interpersonal seperti komunikasi, leadership, teamwork, dan problem solving."
+    },
+    {
+      "id": 4,
+      "front": "UMR (Upah Minimum Regional)",
+      "back": "Gaji minimum yang harus diberikan perusahaan kepada pekerja sesuai ketentuan pemerintah."
+    },
+    {
+      "id": 5,
+      "front": "Cover Letter",
+      "back": "Surat pendamping CV yang menjelaskan motivasi dan alasan melamar ke perusahaan tertentu."
+    },
+    {
+      "id": 6,
+      "front": "Portfolio",
+      "back": "Kumpulan karya dan proyek yang menunjukkan keahlian dan pengalaman profesional seseorang."
+    },
+    {
+      "id": 7,
+      "front": "Interview",
+      "back": "Proses wawancara antara perusahaan dan calon karyawan untuk mengenal lebih jauh kandidat."
+    },
+    {
+      "id": 8,
+      "front": "Networking",
+      "back": "Proses membangun hubungan profesional untuk membuka peluang karir dan kolaborasi."
+    }
+  ]
+}

@@ -10,6 +10,8 @@ import Home from "@/pages/Home";
 import GameHub from "@/pages/GameHub";
 import Quiz from "@/pages/Quiz";
 import Simulation from "@/pages/Simulation";
+import Flashcard from "@/pages/Flashcard";
+import TrueFalse from "@/pages/TrueFalse";
 import Result from "@/pages/Result";
 
 function Router() {
@@ -21,6 +23,8 @@ function Router() {
       <Route path="/game" component={GameHub} />
       <Route path="/game/quiz" component={Quiz} />
       <Route path="/game/simulation" component={Simulation} />
+      <Route path="/game/flashcard" component={Flashcard} />
+      <Route path="/game/truefalse" component={TrueFalse} />
       <Route path="/result" component={Result} />
       <Route component={NotFound} />
     </Switch>

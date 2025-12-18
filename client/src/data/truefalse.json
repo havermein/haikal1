@@ -1,0 +1,65 @@
+{
+  "title": "Tantangan Benar/Salah",
+  "questions": [
+    {
+      "id": 1,
+      "statement": "CV dan Cover Letter adalah dokumen yang sama dan memiliki tujuan yang identik.",
+      "answer": false,
+      "explanation": "CV adalah ringkasan data diri, sedangkan Cover Letter adalah surat motivasi. Keduanya berbeda tujuan dan isi."
+    },
+    {
+      "id": 2,
+      "statement": "Soft Skill sama pentingnya dengan Hard Skill dalam dunia kerja modern.",
+      "answer": true,
+      "explanation": "Perusahaan modern sangat menghargai kedua jenis skill karena hard skill menunjukkan kemampuan teknis, sedangkan soft skill menunjukkan kemampuan bekerja dalam tim."
+    },
+    {
+      "id": 3,
+      "statement": "Pekerja dapat langsung menggugat perusahaan tanpa melalui prosedur resmi jika terjadi perselisihan.",
+      "answer": false,
+      "explanation": "Ada prosedur resmi melalui departemen HRD dan mediasi sebelum membawa kasus ke pengadilan."
+    },
+    {
+      "id": 4,
+      "statement": "Berpakaian rapi dan profesional tidak mempengaruhi hasil interview.",
+      "answer": false,
+      "explanation": "Penampilan profesional membuat kesan pertama yang positif dan menunjukkan rasa hormat kepada perusahaan."
+    },
+    {
+      "id": 5,
+      "statement": "Hak cuti pekerja diatur dalam Undang-Undang Ketenagakerjaan Indonesia.",
+      "answer": true,
+      "explanation": "UU Ketenagakerjaan No. 13 Tahun 2003 mengatur hak cuti pekerja minimal 12 hari kerja per tahun."
+    },
+    {
+      "id": 6,
+      "statement": "Gaji pekerja boleh dibayar di bawah UMR jika kesepakatan bersama.",
+      "answer": false,
+      "explanation": "Gaji tidak boleh di bawah UMR terlepas dari kesepakatan, karena ini adalah hak minimum pekerja."
+    },
+    {
+      "id": 7,
+      "statement": "Networking hanya berguna saat sedang mencari pekerjaan.",
+      "answer": false,
+      "explanation": "Networking penting sepanjang karir untuk membuka peluang, kolaborasi, dan pengembangan profesional."
+    },
+    {
+      "id": 8,
+      "statement": "Perusahaan boleh mendiskriminasi karyawan berdasarkan agama dalam penilaian performa.",
+      "answer": false,
+      "explanation": "Diskriminasi berdasarkan agama adalah pelanggaran hukum ketenagakerjaan di Indonesia."
+    },
+    {
+      "id": 9,
+      "statement": "Ketika ditanya tentang kelemahan di interview, jawaban yang jujur selalu terbaik.",
+      "answer": true,
+      "explanation": "Jujur dengan kelemahan yang relevan dan siap cara mengatasinya menunjukkan self-awareness dan integritas."
+    },
+    {
+      "id": 10,
+      "statement": "Portfolio hanya penting untuk pekerjaan di bidang desain dan kreatif.",
+      "answer": false,
+      "explanation": "Portfolio relevan untuk banyak profesi seperti IT, marketing, jurnalisme, dan berbagai bidang lainnya."
+    }
+  ]
+}
